@@ -275,4 +275,10 @@
       grid-template-columns: 1fr;
     }
   }
+
+  @media (--mediaReduceMotion) {
+    .heroImage {
+      transition: none;
+    }
+  }
 }

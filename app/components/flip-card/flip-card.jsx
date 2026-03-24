@@ -29,6 +29,10 @@ export const FlipCard = ({ alt, anecdote, className, description, image, title }
     }
   };
 
+  const resetPointer = () => {
+    pointerStartX.current = null;
+  };
+
   const handleClick = () => {
     if (ignoreNextClick.current) {
       ignoreNextClick.current = false;
@@ -47,7 +51,9 @@ export const FlipCard = ({ alt, anecdote, className, description, image, title }
       aria-pressed={isFlipped}
       aria-label={`${isFlipped ? 'Revenir au recto' : 'Retourner la carte'} : ${title}`}
       onClick={handleClick}
+      onPointerCancel={resetPointer}
       onPointerDown={handlePointerDown}
+      onPointerLeave={resetPointer}
       onPointerUp={handlePointerUp}
     >
       <span className={styles.inner}>
