@@ -6,7 +6,7 @@ import { Section } from '~/components/section';
 import { Text } from '~/components/text';
 import { featuredProjects } from '~/data/projects';
 import { baseMeta } from '~/utils/meta';
-import styles from './projets.module.css';
+import styles from '../projets/projets.module.css';
 
 export const meta = () => {
   return baseMeta({
@@ -16,7 +16,7 @@ export const meta = () => {
   });
 };
 
-export default function Projets() {
+export default function ProjetsIndexRoute() {
   return (
     <div className={styles.page}>
       <Section className={styles.hero} as="section">

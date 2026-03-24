@@ -7,7 +7,6 @@ import { Link } from '~/components/link';
 import { Section } from '~/components/section';
 import { Text } from '~/components/text';
 import { featuredProjects } from '~/data/projects';
-import { useHydrated } from '~/hooks/useHydrated';
 import { baseMeta } from '~/utils/meta';
 import { Suspense, lazy } from 'react';
 import styles from './home.module.css';
@@ -43,8 +42,6 @@ export const meta = () => {
 };
 
 export const Home = () => {
-  const hydrated = useHydrated();
-
   return (
     <div className={styles.home}>
       <Section className={styles.hero} as="section" id="intro">
@@ -81,18 +78,14 @@ export const Home = () => {
 
         <div className={styles.sceneLayout} style={{ '--scene-range': sceneRange }}>
           <Suspense fallback={<SceneFallback />}>
-            {hydrated ? (
-              <LazyObjectScene
-                className={styles.scene}
-                modelUrl={earthModel}
-                poster={img1}
-                alt="Modele 3D provisoire anime par le scroll."
-                scrollRange={sceneRange}
-                mouseReactive
-              />
-            ) : (
-              <SceneFallback />
-            )}
+            <LazyObjectScene
+              className={styles.scene}
+              modelUrl={earthModel}
+              poster={img1}
+              alt="Modele 3D provisoire anime par le scroll."
+              scrollRange={sceneRange}
+              mouseReactive
+            />
           </Suspense>
 
           <div className={styles.sceneSteps}>

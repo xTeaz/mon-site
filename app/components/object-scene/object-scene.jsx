@@ -1,5 +1,5 @@
 import { useReducedMotion } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { startTransition, useEffect, useRef, useState } from 'react';
 import {
   AmbientLight,
   Box3,
@@ -68,7 +68,9 @@ export const ObjectScene = ({
 
   useEffect(() => {
     if (reduceMotion) {
-      setStatus('fallback');
+      startTransition(() => {
+        setStatus('fallback');
+      });
       return;
     }
 
@@ -155,7 +157,9 @@ export const ObjectScene = ({
 
         resizeScene();
         queueProgressUpdate();
-        setStatus('ready');
+        startTransition(() => {
+          setStatus('ready');
+        });
       } catch {
         if (!mounted) return;
 
@@ -165,7 +169,9 @@ export const ObjectScene = ({
         }
         removeLights(lightsRef.current);
         lightsRef.current = [];
-        setStatus('fallback');
+        startTransition(() => {
+          setStatus('fallback');
+        });
       }
     };
 
