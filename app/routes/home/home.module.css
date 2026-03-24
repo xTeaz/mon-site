@@ -5,131 +5,123 @@
   }
 
   .hero,
-  .selection,
-  .approach,
-  .snapshot,
-  .flipSection,
-  .resources,
-  .finalCallout {
-    padding-bottom: var(--space5XL);
+  .sceneSection,
+  .projects,
+  .closing {
+    padding-bottom: calc(var(--space5XL) + var(--space4XL));
   }
 
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.8fr);
-    gap: var(--space4XL);
-    align-items: stretch;
-  }
-
-  .heroIntro {
-    max-width: 860px;
+    min-height: 72vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--spaceL);
+    max-width: 980px;
   }
 
   .eyebrow,
-  .noteLabel,
-  .cardLabel {
+  .cardLabel,
+  .sceneLabel {
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--textLight);
-    margin-bottom: var(--spaceM);
   }
 
   .title {
     max-width: 10ch;
-    margin-bottom: var(--spaceL);
   }
 
-  .heroStatement {
-    max-width: 18ch;
-    margin-bottom: var(--spaceL);
+  .statement {
+    max-width: 16ch;
     color: var(--textTitle);
   }
 
-  .lead {
-    max-width: 26ch;
-    margin-bottom: var(--spaceL);
-    color: var(--textTitle);
-  }
-
-  .body,
-  .sectionText,
-  .cardDescription {
-    max-width: 60ch;
+  .lead,
+  .sceneCaption,
+  .cardSummary {
+    max-width: 34ch;
     color: var(--textBody);
   }
 
-  .body {
-    margin-bottom: var(--space2XL);
-  }
-
-  .heroQuote {
-    max-width: 54ch;
-    margin-bottom: var(--space2XL);
-    padding-left: var(--spaceL);
-    border-left: 2px solid color-mix(in lab, var(--accent) 36%, transparent);
-  }
-
-  .actions {
+  .actions,
+  .closingActions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--spaceM);
+    margin-top: var(--spaceL);
   }
 
-  .heroNote {
-    display: flex;
-    flex-direction: column;
+  .sceneIntro,
+  .projectsIntro,
+  .closing {
+    display: grid;
     gap: var(--spaceL);
-    padding: var(--space2XL);
-    background:
-      radial-gradient(circle at top right, color-mix(in lab, var(--accent) 14%, transparent), transparent 48%),
-      color-mix(in lab, var(--backgroundLight) 95%, transparent);
-    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+    max-width: 760px;
+    margin-bottom: var(--space4XL);
   }
 
-  .heroImageWrap {
+  .sceneTitle,
+  .projectsTitle,
+  .closingTitle {
+    max-width: 15ch;
+  }
+
+  .sceneLayout {
+    --scene-range: 220;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    gap: var(--space4XL);
+    align-items: start;
+  }
+
+  .scene {
+    min-width: 0;
+  }
+
+  .sceneFallbackRoot {
+    min-height: calc(var(--scene-range) * 1vh);
+  }
+
+  .sceneFallbackStage {
+    position: sticky;
+    top: var(--spaceXL);
+    height: calc(100vh - var(--space4XL));
+    min-height: 520px;
     overflow: hidden;
     border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
-    background: color-mix(in lab, var(--background) 75%, transparent);
+    background:
+      radial-gradient(circle at 50% 36%, color-mix(in lab, var(--accent) 14%, transparent), transparent 36%),
+      color-mix(in lab, var(--backgroundLight) 95%, transparent);
   }
 
-  .heroImage {
+  .sceneFallbackImage {
     width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
+    height: 100%;
     display: block;
-    transform-origin: center;
-    transition: transform var(--durationM) var(--bezierFastoutSlowin);
+    object-fit: cover;
+    opacity: 0.42;
   }
 
-  .heroImageWrap:hover .heroImage,
-  .heroImageWrap:focus-within .heroImage {
-    transform: scale(1.05);
-  }
-
-  .heroNoteBody {
+  .sceneSteps {
+    min-height: calc(var(--scene-range) * 1vh);
     display: grid;
-    gap: var(--spaceM);
+    grid-template-rows: repeat(3, minmax(0, 1fr));
   }
 
-  .markerList {
-    display: grid;
+  .sceneStep {
+    min-height: 72vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     gap: var(--spaceM);
-  }
-
-  .markerItem {
-    padding-top: var(--spaceM);
+    padding: var(--spaceXL) 0;
     border-top: 1px solid color-mix(in lab, var(--text) 10%, transparent);
   }
 
-  .sectionHeader {
-    display: grid;
-    gap: var(--spaceL);
-    margin-bottom: var(--space3XL);
-  }
-
-  .sectionTitle,
-  .cardTitle {
-    margin-bottom: var(--spaceM);
+  .sceneStep:last-child {
+    border-bottom: 1px solid color-mix(in lab, var(--text) 10%, transparent);
   }
 
   .cardGrid {
@@ -138,147 +130,82 @@
     gap: var(--spaceL);
   }
 
-  .flipGrid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--spaceL);
-  }
-
-  .card {
+  .projectCard {
     display: flex;
     flex-direction: column;
-    background-color: color-mix(in lab, var(--backgroundLight) 94%, transparent);
-    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
     min-height: 100%;
+    color: inherit;
+    text-decoration: none;
+    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+    background:
+      radial-gradient(circle at top right, color-mix(in lab, var(--accent) 10%, transparent), transparent 46%),
+      color-mix(in lab, var(--backgroundLight) 95%, transparent);
+    transition:
+      transform var(--durationS) var(--bezierFastoutSlowin),
+      border-color var(--durationS) var(--bezierFastoutSlowin);
+  }
+
+  .projectCard:hover,
+  .projectCard:focus-visible {
+    transform: translateY(-4px);
+    border-color: color-mix(in lab, var(--accent) 32%, transparent);
   }
 
   .cardImage {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
     display: block;
   }
 
   .cardBody {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: var(--spaceL);
+    display: grid;
+    gap: var(--spaceM);
     padding: var(--spaceXL);
   }
 
-  .approach {
-    display: grid;
-    grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr);
-    gap: var(--space4XL);
-    align-items: center;
-  }
-
-  .approachNote {
-    padding: var(--spaceL);
-    background:
-      linear-gradient(180deg, color-mix(in lab, var(--accent) 10%, transparent), transparent),
-      color-mix(in lab, var(--backgroundLight) 95%, transparent);
-    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
-  }
-
-  .noteText {
-    color: var(--textTitle);
-  }
-
-  .noteText + .noteText {
+  .cardCta {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     margin-top: var(--spaceS);
   }
 
-  .approachText {
-    max-width: 680px;
-  }
-
-  .approachText .sectionText + .sectionText {
-    margin-top: var(--spaceL);
-    margin-bottom: var(--space2XL);
-  }
-
-  .snapshot {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 520px);
-    gap: var(--space3XL);
-    align-items: center;
-  }
-
-  .snapshotText {
-    max-width: 640px;
-  }
-
-  .snapshotImage img {
-    width: 100%;
-    display: block;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
-  }
-
-  .resourcesIntro {
-    display: grid;
-    gap: var(--spaceL);
-    max-width: 780px;
-    margin-bottom: var(--space3XL);
-  }
-
-  .resourceGrid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spaceL);
-  }
-
-  .resourceCard {
-    display: grid;
-    gap: var(--spaceL);
-    padding: var(--spaceXL);
-    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
-    background:
-      linear-gradient(180deg, color-mix(in lab, var(--accent) 10%, transparent), transparent),
-      color-mix(in lab, var(--backgroundLight) 95%, transparent);
-  }
-
-  .resourceLink {
-    width: fit-content;
-  }
-
-  .finalCallout {
-    display: grid;
-    gap: var(--spaceL);
-    max-width: 760px;
-  }
-
-  .finalText {
-    color: var(--textBody);
-  }
-
-  .heroVideo {
-    width: 100%;
-    height: 100%;
-    display: block;
-    background: var(--background);
-  }
-
   @media (--mediaTablet) {
-    .hero,
-    .approach,
-    .snapshot {
+    .sceneLayout,
+    .cardGrid {
       grid-template-columns: 1fr;
     }
 
-    .cardGrid,
-    .flipGrid,
-    .resourceGrid {
-      grid-template-columns: 1fr;
+    .sceneSteps {
+      min-height: auto;
+      grid-template-rows: none;
+      gap: var(--spaceL);
+    }
+
+    .sceneFallbackRoot {
+      min-height: auto;
+    }
+
+    .sceneFallbackStage {
+      position: relative;
+      top: 0;
+      height: min(72vh, 560px);
+      min-height: 420px;
+    }
+
+    .sceneStep {
+      min-height: auto;
+      padding: var(--spaceL) 0;
     }
   }
 
-  @media (--mediaReduceMotion) {
-    .heroImage {
-      transition: none;
+  @media (--mediaMobile) {
+    .hero,
+    .sceneSection,
+    .projects,
+    .closing {
+      padding-bottom: var(--space5XL);
     }
   }
 }

@@ -1,0 +1,91 @@
+@layer components {
+  .root {
+    --pointer-x: 50%;
+    --pointer-y: 50%;
+
+    position: relative;
+    min-height: calc(var(--scroll-range) * 1vh);
+  }
+
+  .stage {
+    position: sticky;
+    top: var(--spaceXL);
+    height: calc(100vh - var(--space4XL));
+    min-height: 520px;
+    overflow: hidden;
+    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+    background:
+      radial-gradient(
+        circle at var(--pointer-x) var(--pointer-y),
+        color-mix(in lab, var(--accent) 18%, transparent),
+        transparent 38%
+      ),
+      radial-gradient(
+        circle at 22% 22%,
+        color-mix(in lab, var(--backgroundLight) 88%, transparent),
+        transparent 54%
+      ),
+      color-mix(in lab, var(--backgroundLight) 96%, transparent);
+    isolation: isolate;
+  }
+
+  .canvas,
+  .poster,
+  .glow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .canvas {
+    display: block;
+    z-index: var(--zIndex1);
+  }
+
+  .glow {
+    z-index: var(--zIndex0);
+    background:
+      radial-gradient(circle at 50% 42%, color-mix(in lab, var(--accent) 12%, transparent), transparent 42%),
+      linear-gradient(180deg, transparent, color-mix(in lab, var(--background) 16%, transparent));
+    pointer-events: none;
+  }
+
+  .poster {
+    object-fit: cover;
+    z-index: var(--zIndex0);
+    opacity: 0.24;
+    transition: opacity var(--durationM) var(--bezierFastoutSlowin);
+  }
+
+  .root[data-status='ready'] .poster {
+    opacity: 0;
+  }
+
+  .root[data-status='fallback'] .poster {
+    opacity: 0.72;
+  }
+
+  .root[data-status='fallback'] .canvas {
+    display: none;
+  }
+
+  @media (--mediaTablet) {
+    .root {
+      min-height: auto;
+    }
+
+    .stage {
+      position: relative;
+      top: 0;
+      height: min(72vh, 560px);
+      min-height: 420px;
+    }
+  }
+
+  @media (--mediaReduceMotion) {
+    .poster {
+      transition: none;
+    }
+  }
+}

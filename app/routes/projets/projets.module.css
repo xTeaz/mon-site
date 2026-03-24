@@ -5,122 +5,102 @@
   }
 
   .hero,
-  .content,
+  .gridSection,
   .closing {
-    padding-bottom: var(--space5XL);
+    padding-bottom: calc(var(--space5XL) + var(--space3XL));
   }
 
-  .header {
+  .hero,
+  .closing {
+    display: grid;
+    gap: var(--spaceL);
     max-width: 760px;
-    margin-bottom: var(--space3XL);
   }
 
   .eyebrow,
-  .summaryLabel {
-    margin-bottom: var(--spaceM);
+  .cardLabel,
+  .cardCta {
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--textLight);
   }
 
-  .title,
-  .projectTitle,
-  .closingTitle,
-  .summaryTitle {
-    margin-bottom: var(--spaceM);
-  }
-
   .intro,
-  .projectParagraph,
-  .closingText {
+  .cardSummary {
     color: var(--textBody);
   }
 
-  .summaryGrid {
+  .hiddenTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .cardGrid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--spaceL);
   }
 
-  .summaryCard {
-    display: block;
-    padding: var(--spaceXL);
-    text-decoration: none;
+  .card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
     color: inherit;
-    background-color: color-mix(in lab, var(--backgroundLight) 95%, transparent);
+    text-decoration: none;
     border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
-    transition: border-color var(--durationS) ease, transform var(--durationS) ease;
-  }
-
-  .summaryCard:hover,
-  .summaryCard:focus {
-    transform: translateY(-2px);
-    border-color: color-mix(in lab, var(--accent) 35%, transparent);
-  }
-
-  .content {
-    display: grid;
-    gap: var(--space5XL);
-  }
-
-  .project {
-    display: grid;
-    grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.05fr);
-    gap: var(--space3XL);
-    align-items: center;
-  }
-
-  .project:nth-child(even) .projectImageWrap {
-    order: 2;
-  }
-
-  .projectImageWrap {
-    padding: var(--spaceL);
     background:
-      linear-gradient(180deg, color-mix(in lab, var(--accent) 10%, transparent), transparent),
+      linear-gradient(180deg, color-mix(in lab, var(--accent) 8%, transparent), transparent),
       color-mix(in lab, var(--backgroundLight) 95%, transparent);
-    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+    transition:
+      transform var(--durationS) var(--bezierFastoutSlowin),
+      border-color var(--durationS) var(--bezierFastoutSlowin);
   }
 
-  .projectImage {
+  .card:hover,
+  .card:focus-visible {
+    transform: translateY(-4px);
+    border-color: color-mix(in lab, var(--accent) 34%, transparent);
+  }
+
+  .cardImage {
     width: 100%;
     display: block;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
   }
 
-  .projectText {
-    max-width: 620px;
+  .cardBody {
+    display: grid;
+    gap: var(--spaceM);
+    padding: var(--spaceXL);
   }
 
-  .projectParagraph + .projectParagraph {
-    margin-top: var(--spaceL);
+  .cardTitle {
+    margin-bottom: var(--spaceXS);
   }
 
-  .closingPanel {
-    width: min(100%, 760px);
-    padding: var(--space4XL);
-    background:
-      radial-gradient(circle at top right, color-mix(in lab, var(--accent) 14%, transparent), transparent 50%),
-      color-mix(in lab, var(--backgroundLight) 95%, transparent);
-    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+  .cardCta {
+    color: var(--accent);
+    margin-top: var(--spaceS);
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--spaceM);
-    margin-top: var(--space2XL);
+    margin-top: var(--spaceM);
   }
 
   @media (--mediaTablet) {
-    .summaryGrid,
-    .project {
+    .cardGrid {
       grid-template-columns: 1fr;
-    }
-
-    .project:nth-child(even) .projectImageWrap {
-      order: initial;
     }
   }
 }
