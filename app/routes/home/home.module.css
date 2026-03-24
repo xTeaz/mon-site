@@ -7,7 +7,10 @@
   .hero,
   .selection,
   .approach,
-  .snapshot {
+  .snapshot,
+  .flipSection,
+  .resources,
+  .finalCallout {
     padding-bottom: var(--space5XL);
   }
 
@@ -15,7 +18,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.8fr);
     gap: var(--space4XL);
-    align-items: start;
+    align-items: stretch;
   }
 
   .heroIntro {
@@ -36,6 +39,12 @@
     margin-bottom: var(--spaceL);
   }
 
+  .heroStatement {
+    max-width: 18ch;
+    margin-bottom: var(--spaceL);
+    color: var(--textTitle);
+  }
+
   .lead {
     max-width: 26ch;
     margin-bottom: var(--spaceL);
@@ -53,6 +62,13 @@
     margin-bottom: var(--space2XL);
   }
 
+  .heroQuote {
+    max-width: 54ch;
+    margin-bottom: var(--space2XL);
+    padding-left: var(--spaceL);
+    border-left: 2px solid color-mix(in lab, var(--accent) 36%, transparent);
+  }
+
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -60,11 +76,39 @@
   }
 
   .heroNote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spaceL);
     padding: var(--space2XL);
     background:
       radial-gradient(circle at top right, color-mix(in lab, var(--accent) 14%, transparent), transparent 48%),
       color-mix(in lab, var(--backgroundLight) 95%, transparent);
     border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+  }
+
+  .heroImageWrap {
+    overflow: hidden;
+    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+    background: color-mix(in lab, var(--background) 75%, transparent);
+  }
+
+  .heroImage {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    transform-origin: center;
+    transition: transform var(--durationM) var(--bezierFastoutSlowin);
+  }
+
+  .heroImageWrap:hover .heroImage,
+  .heroImageWrap:focus-within .heroImage {
+    transform: scale(1.05);
+  }
+
+  .heroNoteBody {
+    display: grid;
+    gap: var(--spaceM);
   }
 
   .markerList {
@@ -89,6 +133,12 @@
   }
 
   .cardGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spaceL);
+  }
+
+  .flipGrid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--spaceL);
@@ -168,6 +218,50 @@
     border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
   }
 
+  .resourcesIntro {
+    display: grid;
+    gap: var(--spaceL);
+    max-width: 780px;
+    margin-bottom: var(--space3XL);
+  }
+
+  .resourceGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spaceL);
+  }
+
+  .resourceCard {
+    display: grid;
+    gap: var(--spaceL);
+    padding: var(--spaceXL);
+    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+    background:
+      linear-gradient(180deg, color-mix(in lab, var(--accent) 10%, transparent), transparent),
+      color-mix(in lab, var(--backgroundLight) 95%, transparent);
+  }
+
+  .resourceLink {
+    width: fit-content;
+  }
+
+  .finalCallout {
+    display: grid;
+    gap: var(--spaceL);
+    max-width: 760px;
+  }
+
+  .finalText {
+    color: var(--textBody);
+  }
+
+  .heroVideo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: var(--background);
+  }
+
   @media (--mediaTablet) {
     .hero,
     .approach,
@@ -175,7 +269,9 @@
       grid-template-columns: 1fr;
     }
 
-    .cardGrid {
+    .cardGrid,
+    .flipGrid,
+    .resourceGrid {
       grid-template-columns: 1fr;
     }
   }

@@ -1,0 +1,84 @@
+@layer components {
+  .card {
+    width: 100%;
+    min-height: 480px;
+    padding: 0;
+    border: 0;
+    background: none;
+    perspective: 1400px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .inner {
+    position: relative;
+    display: block;
+    min-height: 480px;
+    transform-style: preserve-3d;
+    transition: transform var(--durationL) var(--bezierFastoutSlowin);
+  }
+
+  .card[data-flipped='true'] .inner {
+    transform: rotateY(180deg);
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    backface-visibility: hidden;
+    overflow: hidden;
+    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+    background:
+      linear-gradient(180deg, color-mix(in lab, var(--accent) 8%, transparent), transparent),
+      color-mix(in lab, var(--backgroundLight) 95%, transparent);
+  }
+
+  .front {
+    justify-content: flex-start;
+  }
+
+  .back {
+    justify-content: space-between;
+    transform: rotateY(180deg);
+  }
+
+  .image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+
+  .content,
+  .backBody {
+    display: grid;
+    gap: var(--spaceM);
+    padding: var(--spaceXL);
+  }
+
+  .label,
+  .hint {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--textLight);
+  }
+
+  .description {
+    color: var(--textBody);
+  }
+
+  .hint {
+    display: block;
+    margin: 0 var(--spaceXL) var(--spaceXL);
+    padding-top: var(--spaceL);
+    border-top: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+  }
+
+  @media (--mediaReduceMotion) {
+    .inner {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,65 @@
+@layer components {
+  .section {
+    padding-bottom: var(--space5XL);
+  }
+
+  .header {
+    display: grid;
+    gap: var(--spaceL);
+    max-width: 780px;
+    margin-bottom: var(--space3XL);
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--textLight);
+  }
+
+  .description,
+  .cardDescription {
+    color: var(--textBody);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spaceL);
+  }
+
+  .card {
+    min-height: 100%;
+    padding: var(--spaceXL);
+    background:
+      linear-gradient(180deg, color-mix(in lab, var(--accent) 9%, transparent), transparent),
+      color-mix(in lab, var(--backgroundLight) 95%, transparent);
+    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+  }
+
+  .iconWrap {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    margin-bottom: var(--spaceL);
+    color: var(--accent);
+    background: color-mix(in lab, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in lab, var(--accent) 24%, transparent);
+  }
+
+  .cardTitle {
+    margin-bottom: var(--spaceM);
+  }
+
+  @media (--mediaTablet) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (--mediaMobile) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

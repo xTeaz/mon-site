@@ -1,0 +1,65 @@
+@layer components {
+  .section {
+    padding-bottom: var(--space5XL);
+  }
+
+  .header {
+    display: grid;
+    gap: var(--spaceL);
+    max-width: 780px;
+    margin-bottom: var(--space3XL);
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--textLight);
+  }
+
+  .description,
+  .message,
+  .author {
+    color: var(--textBody);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spaceL);
+  }
+
+  .card {
+    min-height: 100%;
+    padding: var(--spaceXL);
+    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+    background:
+      radial-gradient(circle at top right, color-mix(in lab, var(--accent) 10%, transparent), transparent 48%),
+      color-mix(in lab, var(--backgroundLight) 95%, transparent);
+  }
+
+  .rating {
+    display: inline-flex;
+    gap: 2px;
+    margin-bottom: var(--spaceL);
+    color: color-mix(in lab, var(--text) 18%, transparent);
+
+    span[data-filled='true'] {
+      color: var(--accent);
+    }
+  }
+
+  .message {
+    margin-bottom: var(--spaceL);
+  }
+
+  .author {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  @media (--mediaTablet) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
