@@ -1,0 +1,25 @@
+@layer components {
+  .footer {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: var(--space4XL) var(--spaceOuter) var(--space3XL);
+    border-top: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+    color: var(--textLight);
+  }
+
+  .content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spaceS);
+  }
+
+  .link {
+    display: inline-flex;
+  }
+
+  .date {
+    display: inline-flex;
+  }
+}

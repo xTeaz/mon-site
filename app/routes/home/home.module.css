@@ -1,0 +1,182 @@
+@layer routes {
+  .home {
+    overflow-x: hidden;
+    padding-top: calc(var(--space5XL) + var(--space4XL));
+  }
+
+  .hero,
+  .selection,
+  .approach,
+  .snapshot {
+    padding-bottom: var(--space5XL);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.8fr);
+    gap: var(--space4XL);
+    align-items: start;
+  }
+
+  .heroIntro {
+    max-width: 860px;
+  }
+
+  .eyebrow,
+  .noteLabel,
+  .cardLabel {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--textLight);
+    margin-bottom: var(--spaceM);
+  }
+
+  .title {
+    max-width: 10ch;
+    margin-bottom: var(--spaceL);
+  }
+
+  .lead {
+    max-width: 26ch;
+    margin-bottom: var(--spaceL);
+    color: var(--textTitle);
+  }
+
+  .body,
+  .sectionText,
+  .cardDescription {
+    max-width: 60ch;
+    color: var(--textBody);
+  }
+
+  .body {
+    margin-bottom: var(--space2XL);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spaceM);
+  }
+
+  .heroNote {
+    padding: var(--space2XL);
+    background:
+      radial-gradient(circle at top right, color-mix(in lab, var(--accent) 14%, transparent), transparent 48%),
+      color-mix(in lab, var(--backgroundLight) 95%, transparent);
+    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+  }
+
+  .markerList {
+    display: grid;
+    gap: var(--spaceM);
+  }
+
+  .markerItem {
+    padding-top: var(--spaceM);
+    border-top: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+  }
+
+  .sectionHeader {
+    display: grid;
+    gap: var(--spaceL);
+    margin-bottom: var(--space3XL);
+  }
+
+  .sectionTitle,
+  .cardTitle {
+    margin-bottom: var(--spaceM);
+  }
+
+  .cardGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spaceL);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    background-color: color-mix(in lab, var(--backgroundLight) 94%, transparent);
+    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+    min-height: 100%;
+  }
+
+  .cardImage {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+
+  .cardBody {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--spaceL);
+    padding: var(--spaceXL);
+  }
+
+  .approach {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space4XL);
+    align-items: center;
+  }
+
+  .approachNote {
+    padding: var(--spaceL);
+    background:
+      linear-gradient(180deg, color-mix(in lab, var(--accent) 10%, transparent), transparent),
+      color-mix(in lab, var(--backgroundLight) 95%, transparent);
+    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+  }
+
+  .noteText {
+    color: var(--textTitle);
+  }
+
+  .noteText + .noteText {
+    margin-top: var(--spaceS);
+  }
+
+  .approachText {
+    max-width: 680px;
+  }
+
+  .approachText .sectionText + .sectionText {
+    margin-top: var(--spaceL);
+    margin-bottom: var(--space2XL);
+  }
+
+  .snapshot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 520px);
+    gap: var(--space3XL);
+    align-items: center;
+  }
+
+  .snapshotText {
+    max-width: 640px;
+  }
+
+  .snapshotImage img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+  }
+
+  @media (--mediaTablet) {
+    .hero,
+    .approach,
+    .snapshot {
+      grid-template-columns: 1fr;
+    }
+
+    .cardGrid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

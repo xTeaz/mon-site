@@ -1,0 +1,67 @@
+@layer routes {
+  .page {
+    min-height: 100vh;
+    padding-top: calc(var(--space5XL) + var(--space4XL));
+  }
+
+  .hero {
+    padding-bottom: var(--space4XL);
+  }
+
+  .header {
+    max-width: 780px;
+  }
+
+  .eyebrow,
+  .cardLabel {
+    margin-bottom: var(--spaceM);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--textLight);
+  }
+
+  .title {
+    margin-bottom: var(--spaceL);
+  }
+
+  .intro {
+    max-width: 60ch;
+    color: var(--textBody);
+  }
+
+  .gridSection {
+    padding-bottom: var(--space5XL);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spaceL);
+  }
+
+  .card {
+    background-color: color-mix(in lab, var(--backgroundLight) 95%, transparent);
+    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+  }
+
+  .cardImage {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+
+  .cardBody {
+    padding: var(--spaceXL);
+  }
+
+  .cardText {
+    color: var(--textBody);
+  }
+
+  @media (--mediaTablet) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

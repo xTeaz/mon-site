@@ -1,0 +1,94 @@
+@layer routes {
+  .page {
+    min-height: 100vh;
+    padding-top: calc(var(--space5XL) + var(--space4XL));
+  }
+
+  .hero,
+  .content {
+    padding-bottom: var(--space5XL);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+    gap: var(--space4XL);
+    align-items: center;
+  }
+
+  .noteCard {
+    padding: var(--spaceL);
+    background:
+      linear-gradient(180deg, color-mix(in lab, var(--accent) 10%, transparent), transparent),
+      color-mix(in lab, var(--backgroundLight) 95%, transparent);
+    border: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+  }
+
+  .noteLine {
+    color: var(--textTitle);
+  }
+
+  .noteLine + .noteLine {
+    margin-top: var(--spaceS);
+  }
+
+  .eyebrow {
+    margin-bottom: var(--spaceM);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--textLight);
+  }
+
+  .title,
+  .sectionTitle {
+    margin-bottom: var(--spaceM);
+  }
+
+  .intro,
+  .paragraph {
+    color: var(--textBody);
+  }
+
+  .textBlock {
+    max-width: 680px;
+  }
+
+  .paragraph + .paragraph {
+    margin-top: var(--spaceL);
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space3XL);
+  }
+
+  .column {
+    padding-top: var(--spaceL);
+    border-top: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+  }
+
+  .list {
+    display: grid;
+    gap: var(--spaceM);
+  }
+
+  .listItem {
+    padding-bottom: var(--spaceM);
+    border-bottom: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spaceM);
+    margin-top: var(--space2XL);
+  }
+
+  @media (--mediaTablet) {
+    .hero,
+    .content {
+      grid-template-columns: 1fr;
+    }
+  }
+}
