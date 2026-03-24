@@ -54,7 +54,7 @@ export default function Projets() {
                   {project.title}
                 </Heading>
                 <Text className={styles.cardSummary} size="m" as="p">
-                  {project.summary}
+                  {project.hubSummary}
                 </Text>
                 <Text className={styles.cardCta} size="s" as="p">
                   Voir le detail

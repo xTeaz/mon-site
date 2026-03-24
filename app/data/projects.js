@@ -152,6 +152,7 @@ export const featuredProjects = projects.map(project => ({
   axis: project.axis,
   title: project.title,
   summary: project.summary,
+  hubSummary: project.hubSummary,
   image: project.image,
   alt: project.alt,
 }));
