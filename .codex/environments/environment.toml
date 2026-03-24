@@ -9,3 +9,8 @@ script = ""
 name = "Exécuter"
 icon = "run"
 command = "npn run dev"
+
+[[actions]]
+name = "ouvrir le site"
+icon = "run"
+command = "npm run dev"
